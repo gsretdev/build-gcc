@@ -1,0 +1,19 @@
+Fix fixinc build failure
+
+gnu-regex.h declares re_syntax_options as extern.
+
+https://github.com/gcc-mirror/gcc/commit/2629a114242bd12df4b2bad8d9dde5ac2c489a82
+
+diff --git a/gcc/fixinc/gnu-regex.c b/gcc/fixinc/gnu-regex.c
+index 9f49257..553942b 100644
+--- a/gcc/fixinc/gnu-regex.c
++++ b/gcc/fixinc/gnu-regex.c
+@@ -965,7 +965,7 @@ printchar (c)
+    syntax, so it can be changed between regex compilations.  */
+ /* This has no initializer because initialized variables in Emacs
+    become read-only after dumping.  */
+-static reg_syntax_t re_syntax_options;
++reg_syntax_t re_syntax_options;
+ 
+ 
+ /* Specify the precise syntax of regexps for compilation.  This provides

@@ -1,0 +1,17 @@
+Set explicit zero-fill on .align commands
+
+Newer versions of GAS pad with nop instructions instead of zero.
+
+diff --git a/gcc/config/arm/elf.h b/gcc/config/arm/elf.h
+index 44ce913..3feca24 100644
+--- a/gcc/config/arm/elf.h
++++ b/gcc/config/arm/elf.h
+@@ -393,7 +393,7 @@ dtors_section ()						\
+   do							\
+     {							\
+       if ((POWER) > 0)					\
+-	fprintf (STREAM, "\t.align\t%d\n", POWER);	\
++	fprintf (STREAM, "\t.align\t%d, 0\n", POWER);	\
+     }							\
+   while (0)
+ 

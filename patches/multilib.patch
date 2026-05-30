@@ -1,0 +1,18 @@
+Build libgcc for Thumb
+
+https://gcc.gnu.org/onlinedocs/gcc-3.0/gcc_23.html#SEC298
+
+diff --git a/gcc/config/arm/t-arm-elf b/gcc/config/arm/t-arm-elf
+index a576d6f..73d43c7 100644
+--- a/gcc/config/arm/t-arm-elf
++++ b/gcc/config/arm/t-arm-elf
+@@ -21,6 +21,9 @@ dp-bit.c: $(srcdir)/config/fp-bit.c
+ 	echo '#endif' >> dp-bit.c
+ 	cat $(srcdir)/config/fp-bit.c >> dp-bit.c
+ 
++MULTILIB_OPTIONS     = marm/mthumb
++MULTILIB_DIRNAMES    = arm thumb
++
+ # MULTILIB_OPTIONS     = mlittle-endian/mbig-endian
+ # MULTILIB_DIRNAMES    = le be
+ # MULTILIB_EXCEPTIONS  = 
